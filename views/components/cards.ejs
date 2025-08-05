@@ -1,0 +1,39 @@
+<section>
+    <% for(std of locals.students) { %>
+    <section class="card">
+      <article class="card-top-content">
+        <div class="card-top-content-leading">
+          <span class="name-first-char">S</span>
+          <div class="student-info">
+            <span> <%= std.studentName %> </span>
+            <span><%= std.id %></span>
+          </div>
+        </div>
+        <form action="/students/<%= std.id %>" method="POST">
+        <input type="hidden" value="DELETE" name="_method">
+        <button type="submit" class="delete-student">
+        <i class="fa-solid fa-xmark delete-row"></i>
+        </button>
+      </form>
+      </article>
+      <article class="card-marks">
+        <section class="mark-info">
+          <span>Mid-Term</span>
+          <span> <%= std.mid %> </span>
+        </section>
+        <section class="mark-info">
+          <span>Final-Term</span>
+          <span><%= std.final %> </span>
+        </section>
+        <section class="mark-info">
+          <span>Activities</span>
+          <span><%= std.activities %> </span>
+        </section>
+        <section class="mark-info">
+          <span>Average</span>
+          <span><%= std.average %> </span>
+        </section>
+      </article>
+    </section>
+   <% } %>
+  </section>

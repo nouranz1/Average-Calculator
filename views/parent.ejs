@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('components/head') %>
+  </head>
+  <body>
+    
+  </div>
+    <div class="content-wrapper">
+      <% if (locals.errors) { %>
+        <div class="alert" style=
+        "background-color: red; 
+        color: white; 
+        border-radius: 15px; 
+        padding: 10px; 
+        margin-bottom: 5px;">
+          <h5 style="margin-left: 10px; font-size: 18px;"><i class="icon fas fa-ban"> </i> Alert!</h5>
+          <ul>
+            <% for(error of locals.errors) { %>
+              <li>
+                <%= error.msg %>
+              </li>
+            <% } %> 
+          </ul>             
+        </div>
+      <% } %>
+      <section class="form-section">
+
+        <!-- header -->
+        <header class="form-header">
+          <%- include('components/header') %>
+        </header>
+       
+        <!-- form-->
+        <%- include('components/form') %>
+      </section>
+      <%- include('components/cards') %>
+    </div>
+  </body>
+</html>
